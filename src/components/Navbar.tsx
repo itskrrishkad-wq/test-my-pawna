@@ -187,7 +187,7 @@ const Navbar = () => {
 
                   >
                     <WhatsAppIcon />
-                    <span>Chat on WhatsApp</span>
+                    <span>Chat</span>
                   </Button>
 
                   {/* Call */}

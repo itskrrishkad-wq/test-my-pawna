@@ -140,7 +140,7 @@ const FAQ = () => {
               >
                 {/* <MessageCircle className="mr-2 sm:mr-3 h-4 sm:h-5 w-4 sm:w-5" /> */}
                 <WhatsAppIcon className="h-4 w-4 sm:h-5 sm:w-5" />
-                WhatsApp Support
+                Chat
               </a>
               {/* <a
                 className="inline-flex items-center justify-center px-6 sm:px-8 py-3 sm:py-4 bg-moss text-white rounded-2xl hover:bg-moss/90 transition-colors font-semibold shadow-lg hover:shadow-xl text-sm sm:text-base cursor-pointer"
