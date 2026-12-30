@@ -159,26 +159,7 @@ export default function RootLayout({
           content={cn(
             `${process.env.NEXT_PUBLIC_BASE_URL}/images/accommodations/delux/delux-1.webp`,
           )}
-        /> {/* Google Ads tag */}
-        <Script
-          src="https://www.googletagmanager.com/gtag/js?id=AW-16673264298"
-          strategy="afterInteractive"
         />
-
-        <Script
-          id="google-ads-tag"
-          strategy="afterInteractive"
-          dangerouslySetInnerHTML={{
-            __html: `
-              window.dataLayer = window.dataLayer || [];
-              function gtag(){window.dataLayer.push(arguments);}
-              window.gtag = gtag;
-              gtag('js', new Date());
-              gtag('config', 'AW-16673264298');
-            `,
-          }}
-        />
-
 
       </head>
       <body
@@ -187,7 +168,22 @@ export default function RootLayout({
         {children}
         <Analytics />
         <SpeedInsights />
+        {/* Google Tag Manager By Agent*/}
         <Script
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-M6R8XMK2"
+          strategy="afterInteractive"
+        />
+
+        <Script id="google-tag-manager-init" strategy="afterInteractive">
+          {`
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){window.dataLayer.push(arguments);}
+      gtag('js', new Date());
+    `}
+        </Script>
+
+
+        {/* <Script
           src="https://www.googletagmanager.com/gtag/js?id=AW-17767702220"
           strategy="afterInteractive"
         />
@@ -233,7 +229,7 @@ export default function RootLayout({
               'phone_conversion_number': '+91 9373526309'
             });
           `}
-        </Script>
+        </Script> */}
       </body>
     </html>
   );

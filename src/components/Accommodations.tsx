@@ -10,6 +10,7 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "./ui/carousel";
+import { PhoneIcon, WhatsAppIcon } from "./FloatingAction";
 
 const accommodations = [
   {
@@ -333,7 +334,21 @@ const accommodations = [
 
 ];
 
+const phoneNumber = process.env.NEXT_PUBLIC_CALL_PHONE_NO;
 const Accommodations = () => {
+
+  const handleCall = () => {
+    window.open(`tel:+${phoneNumber}`, "_self");
+  };
+
+  const handleWhatsApp = () => {
+    const message =
+      "Hi! I'm interested in Pawna Lake Camping. Could you please help me with booking?";
+    window.open(
+      `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`,
+      "_blank"
+    );
+  };
   return (
     <section id="accommodations" className="py-16 sm:py-20 lg:py-24 bg-white">
       <div className="max-w-[1444px] mx-auto px-4 sm:px-6 lg:px-8">
@@ -519,7 +534,7 @@ const Accommodations = () => {
                 <> {accommodation.amenitiesHtml}</>
 
                 {/* CTA Button */}
-                <Button
+                {/* <Button
                   className="w-full bg-moss hover:bg-moss/80 text-white py-3 rounded-xl transition-all duration-300 hover:shadow-lg cursor-pointer"
                   onClick={() =>
                     document
@@ -541,7 +556,28 @@ const Accommodations = () => {
                       d="M17 8l4 4m0 0l-4 4m4-4H3"
                     />
                   </svg>
-                </Button>
+                </Button> */}
+                <div className="backdrop-blur-xl  border border-white/20 rounded-full flex items-center gap-3 w-full">
+
+                  {/* WhatsApp */}
+                  <Button
+                    onClick={handleWhatsApp}
+                    className="h-10 flex-1 min-w-0 rounded-full bg-green-500 hover:bg-green-600 text-white shadow-md text-sm font-medium flex items-center justify-center gap-1.5"
+                  >
+                    <WhatsAppIcon />
+                    <span className="inline max-sm:text-xs">Chat</span>
+                  </Button>
+
+                  {/* Call */}
+                  <Button
+                    onClick={handleCall}
+                    className="h-10 flex-1 min-w-0 rounded-full bg-blue-500 hover:bg-blue-600 text-white shadow-md text-sm font-medium flex items-center justify-center gap-1.5"
+                  >
+                    <PhoneIcon />
+                    <span className="inline max-sm:text-xs">Call</span>
+                  </Button>
+
+                </div>
               </div>
             </div>
           ))
