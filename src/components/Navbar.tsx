@@ -16,6 +16,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { PhoneIcon, WhatsAppIcon } from "./FloatingAction";
+import { phoneNumber } from "./Accommodations";
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -44,6 +46,20 @@ const Navbar = () => {
   ];
 
   const isScroll = isScrolled || pathname !== "/";
+
+
+  const handleCall = () => {
+    window.open(`tel:+${phoneNumber}`, "_self");
+  };
+
+  const handleWhatsApp = () => {
+    const message =
+      "Hi! I'm interested in Pawna Lake Camping. Could you please help me with booking?";
+    window.open(
+      `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`,
+      "_blank"
+    );
+  };
   return (
     <>
       {/* Navigation */}
@@ -165,13 +181,23 @@ const Navbar = () => {
                   ))}
 
                   <Button
-                    className="bg-moss h-max hover:bg-moss/90 text-white px-8 py-4 text-lg rounded-2xl font-semibold shadow-lg mt-8 cursor-pointer"
-                    onClick={() => {
-                      setIsOpen(false);
-                      router.push("#bookings");
-                    }}
+                    size="lg"
+                    onClick={handleWhatsApp}
+                    className="px-10 sm:px-14 py-5 sm:py-6 text-lg sm:text-xl bg-green-500 hover:bg-green-600 text-white shadow-lg hover:shadow-xl font-semibold flex items-center justify-center gap-3 w-full sm:w-auto min-h-[60px] sm:min-h-[68px] rounded-xl transition-all duration-300"
+
                   >
-                    Book Your Escape
+                    <WhatsAppIcon />
+                    <span>Chat on WhatsApp</span>
+                  </Button>
+
+                  {/* Call */}
+                  <Button
+                    size="lg"
+                    onClick={handleCall}
+                    className="px-10 sm:px-14 py-5 sm:py-6 text-lg sm:text-xl bg-blue-500 hover:bg-blue-600 text-white shadow-lg hover:shadow-xl font-semibold flex items-center justify-center gap-3 w-full sm:w-auto min-h-[60px] sm:min-h-[68px] rounded-xl transition-all duration-300"
+                  >
+                    <PhoneIcon />
+                    <span>Call Now</span>
                   </Button>
                 </div>
               </SheetContent>
@@ -179,14 +205,35 @@ const Navbar = () => {
           </div>
 
           {/* Desktop Book Button */}
-          <Button
+          {/* <Button
             className="hidden md:flex bg-moss hover:bg-moss/90 text-white px-4 sm:px-6 py-2 sm:py-3 rounded-2xl font-semibold shadow-lg text-sm sm:text-base cursor-pointer"
             onClick={() => {
               router.push("/#bookings");
             }}
           >
             Book Your Escape
-          </Button>
+          </Button> */}
+          <div className="backdrop-blur-xl rounded-full hidden md:flex items-center gap-3 w-max">
+
+            {/* WhatsApp */}
+            <Button
+              onClick={handleWhatsApp}
+              className="h-10 flex-1 min-w-0 rounded-full bg-green-500 hover:bg-green-600 text-white shadow-md text-sm font-medium flex items-center justify-center gap-1.5"
+            >
+              <WhatsAppIcon />
+              <span className="inline max-sm:text-xs">Chat</span>
+            </Button>
+
+            {/* Call */}
+            <Button
+              onClick={handleCall}
+              className="h-10 flex-1 min-w-0 rounded-full bg-blue-500 hover:bg-blue-600 text-white shadow-md text-sm font-medium flex items-center justify-center gap-1.5"
+            >
+              <PhoneIcon />
+              <span className="inline max-sm:text-xs">Call</span>
+            </Button>
+
+          </div>
         </div>
       </nav>
     </>

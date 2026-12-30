@@ -334,7 +334,7 @@ const accommodations = [
 
 ];
 
-const phoneNumber = process.env.NEXT_PUBLIC_CALL_PHONE_NO;
+export const phoneNumber = process.env.NEXT_PUBLIC_CALL_PHONE_NO;
 const Accommodations = () => {
 
   const handleCall = () => {

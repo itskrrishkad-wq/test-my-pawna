@@ -1,8 +1,25 @@
 "use client";
 import { Button } from "@/components/ui/button";
 import { ShieldIcon, Star, UserIcon } from "lucide-react";
+import { PhoneIcon, WhatsAppIcon } from "./FloatingAction";
+import { phoneNumber } from "./Accommodations";
+
+
 
 const Hero = () => {
+
+  const handleCall = () => {
+    window.open(`tel:+${phoneNumber}`, "_self");
+  };
+
+  const handleWhatsApp = () => {
+    const message =
+      "Hi! I'm interested in Pawna Lake Camping. Could you please help me with booking?";
+    window.open(
+      `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`,
+      "_blank"
+    );
+  };
   return (
     <section
       id="hero"
@@ -52,7 +69,7 @@ const Hero = () => {
         </p>
 
         <div className="flex flex-col sm:flex-row gap-4 sm:gap-6 justify-center items-center">
-          <Button
+          {/* <Button
             size="lg"
             className="bg-moss h-max hover:bg-moss/80 text-white px-8 sm:px-10 py-3 sm:py-4 text-base sm:text-lg rounded-full shadow-xl font-semibold w-full sm:w-auto cursor-pointer"
             onClick={() =>
@@ -74,6 +91,27 @@ const Hero = () => {
             }
           >
             View Camps
+          </Button> */}
+
+          {/* WhatsApp */}
+          <Button
+            size="lg"
+            onClick={handleWhatsApp}
+            className="px-10 sm:px-14 py-5 sm:py-6 text-lg sm:text-xl bg-green-500 hover:bg-green-600 text-white shadow-lg hover:shadow-xl font-semibold flex items-center justify-center gap-3 w-full sm:w-auto min-h-[60px] sm:min-h-[68px] rounded-xl transition-all duration-300"
+
+          >
+            <WhatsAppIcon />
+            <span>Chat on WhatsApp</span>
+          </Button>
+
+          {/* Call */}
+          <Button
+            size="lg"
+            onClick={handleCall}
+            className="px-10 sm:px-14 py-5 sm:py-6 text-lg sm:text-xl bg-blue-500 hover:bg-blue-600 text-white shadow-lg hover:shadow-xl font-semibold flex items-center justify-center gap-3 w-full sm:w-auto min-h-[60px] sm:min-h-[68px] rounded-xl transition-all duration-300"
+          >
+            <PhoneIcon />
+            <span>Call Now</span>
           </Button>
         </div>
 
@@ -86,7 +124,7 @@ const Hero = () => {
       </div>
     </section>
   );
-  
+
 };
 
 export default Hero;
