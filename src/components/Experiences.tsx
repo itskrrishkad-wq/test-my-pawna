@@ -2,6 +2,7 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
+import { PhoneIcon, WhatsAppIcon } from "./FloatingAction";
 
 const experiences = [
   {
@@ -65,9 +66,22 @@ const experiences = [
 ];
 
 const categories = ["All", "Relaxation", "Adventure", "Entertainment", "Fun"];
-
+const phoneNumber = process.env.NEXT_PUBLIC_CALL_PHONE_NO;
 const Experiences = () => {
   const [activeCategory, setActiveCategory] = useState("All");
+
+  const handleCall = () => {
+    window.open(`tel:+${phoneNumber}`, "_self");
+  };
+
+  const handleWhatsApp = () => {
+    const message =
+      "Hi! I'm interested in Pawna Lake Camping. Could you please help me with booking?";
+    window.open(
+      `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`,
+      "_blank"
+    );
+  };
 
   const filteredExperiences =
     activeCategory === "All"
@@ -96,11 +110,10 @@ const Experiences = () => {
             <Button
               key={category}
               onClick={() => setActiveCategory(category)}
-              className={`px-4 sm:px-6 py-2 sm:py-3 rounded-full font-semibold transition-all duration-300 text-sm sm:text-base ${
-                activeCategory === category
-                  ? "bg-moss hover:bg-moss/50 text-white shadow-lg scale-105"
-                  : "bg-white text-stone hover:bg-moss/10 border border-moss/20"
-              }`}
+              className={`px-4 sm:px-6 py-2 sm:py-3 rounded-full font-semibold transition-all duration-300 text-sm sm:text-base ${activeCategory === category
+                ? "bg-moss hover:bg-moss/50 text-white shadow-lg scale-105"
+                : "bg-white text-stone hover:bg-moss/10 border border-moss/20"
+                }`}
             >
               {category}
             </Button>
@@ -150,7 +163,7 @@ const Experiences = () => {
                   <p className="text-stone/80 font-poppins leading-relaxed mb-4 sm:mb-6 text-sm sm:text-base">
                     {experience.description}
                   </p>
-                  <Button
+                  {/* <Button
                     className="w-full bg-moss hover:bg-moss/90 text-white rounded-2xl font-semibold shadow-lg hover:shadow-xl transition-all duration-300 text-sm sm:text-base py-2 sm:py-3 cursor-pointer"
                     onClick={() =>
                       document
@@ -159,7 +172,28 @@ const Experiences = () => {
                     }
                   >
                     Book Experience
-                  </Button>
+                  </Button> */}
+                  <div className="backdrop-blur-xl  border border-white/20 rounded-full flex items-center gap-3 w-full">
+
+                    {/* WhatsApp */}
+                    <Button
+                      onClick={handleWhatsApp}
+                      className="h-10 flex-1 min-w-0 rounded-full bg-green-500 hover:bg-green-600 text-white shadow-md text-sm font-medium flex items-center justify-center gap-1.5"
+                    >
+                      <WhatsAppIcon />
+                      <span className="inline max-sm:text-xs">Chat</span>
+                    </Button>
+
+                    {/* Call */}
+                    <Button
+                      onClick={handleCall}
+                      className="h-10 flex-1 min-w-0 rounded-full bg-blue-500 hover:bg-blue-600 text-white shadow-md text-sm font-medium flex items-center justify-center gap-1.5"
+                    >
+                      <PhoneIcon />
+                      <span className="inline max-sm:text-xs">Call</span>
+                    </Button>
+
+                  </div>
                 </div>
               </CardContent>
             </Card>
